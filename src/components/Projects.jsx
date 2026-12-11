@@ -105,7 +105,7 @@ export default function Projects() {
               type="button"
               onClick={() => loadGithubRepos(true)}
               disabled={githubLoading}
-              className="hidden rounded-lg p-2 transition-opacity hover:opacity-70 disabled:opacity-50"
+              className="hidden rounded-button p-2 transition-opacity hover:opacity-70 disabled:opacity-50"
               aria-label="Refresh GitHub projects"
               title="Refresh GitHub projects"
               style={{ border: '1px solid var(--border)', backgroundColor: 'var(--bg-canvas)' }}
@@ -143,7 +143,7 @@ export default function Projects() {
             <button
               type="button"
               onClick={() => loadGithubRepos(true)}
-              className="inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-bold"
+              className="inline-flex items-center gap-2 rounded-button px-4 py-2 text-xs font-bold"
               style={{ backgroundColor: 'var(--accent)', color: 'var(--button-text)' }}
             >
               <ArrowsClockwise size={14} weight="bold" />

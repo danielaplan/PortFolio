@@ -156,7 +156,7 @@ export default function CodeInspector({ project, repoName }) {
               <button
                 key={file.fileName}
                 onClick={() => { setActiveFileIndex(index); setLiveFileContent(null); }}
-                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition cursor-pointer shrink-0"
+                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-button text-xs font-mono font-medium transition cursor-pointer shrink-0"
                 style={isActive
                   ? { backgroundColor: '#3b82f6', color: '#ffffff', border: '1px solid #3b82f6' }
                   : { backgroundColor: '#1e293b', color: '#94a3b8', border: '1px solid #334155' }
@@ -172,7 +172,7 @@ export default function CodeInspector({ project, repoName }) {
           <button
             onClick={handleFetchLiveGitHub}
             disabled={liveLoading}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition cursor-pointer shrink-0"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-button text-xs font-mono font-medium transition cursor-pointer shrink-0"
             style={liveFileContent
               ? { backgroundColor: '#3b82f6', color: '#ffffff', border: '1px solid #3b82f6' }
               : { backgroundColor: '#1e293b', color: '#64748b', border: '1px solid #334155' }
@@ -187,7 +187,7 @@ export default function CodeInspector({ project, repoName }) {
         <div className="flex items-center gap-2">
           <button
             onClick={handleCopy}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-button text-xs font-medium transition cursor-pointer"
             style={{ backgroundColor: '#1e293b', color: '#e2e8f0', border: '1px solid #334155' }}
           >
             {copied ? (
@@ -207,7 +207,7 @@ export default function CodeInspector({ project, repoName }) {
             href={project?.link || `https://github.com/danielaplan/${repoName || project?.repoName}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium transition"
+            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-button text-xs font-medium transition"
             style={{ backgroundColor: '#1e293b', color: '#e2e8f0', border: '1px solid #334155' }}
           >
             <ArrowSquareOut size={13} weight="bold" />

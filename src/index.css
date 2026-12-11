@@ -3,6 +3,7 @@
 @theme {
   --font-sans: 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif;
   --font-display: Georgia, 'Times New Roman', serif;
+  --radius-button: 0.625rem;
 }
 
 @layer base {
@@ -177,8 +178,24 @@ body {
 }
 
 .portrait-bottom-fade {
-  mask-image: linear-gradient(to bottom, black 0%, black 82%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, black 0%, black 82%, transparent 100%);
+  --portrait-fade-depth: clamp(1.5rem, 3vw, 2.25rem);
+  -webkit-mask-image: linear-gradient(to bottom, black calc(100% - var(--portrait-fade-depth)), transparent);
+  mask-image: linear-gradient(to bottom, black calc(100% - var(--portrait-fade-depth)), transparent);
+}
+
+.contact-portrait-art {
+  opacity: 0.68;
+}
+
+.contact-portrait-glow {
+  background:
+    radial-gradient(ellipse 28% 40% at 30% 56%, rgb(43 165 187 / 18%), transparent),
+    radial-gradient(ellipse 35% 43% at 47% 45%, rgb(116 92 228 / 24%), transparent),
+    radial-gradient(ellipse 28% 39% at 68% 58%, rgb(229 151 60 / 20%), transparent);
+}
+
+html[data-theme="dark"] .contact-portrait-art {
+  opacity: 1;
 }
 
 .profile-theme-image {
@@ -333,7 +350,7 @@ html[data-theme="dark"] .profile-theme-image {
 .btn-primary {
   background: var(--accent);
   color: var(--text-primary);
-  border-radius: 4px;
+  border-radius: var(--radius-button);
   transition: background-color 200ms ease, transform 120ms ease;
 }
 .btn-primary:hover {
@@ -348,7 +365,7 @@ html[data-theme="dark"] .profile-theme-image {
   background: var(--bg-surface);
   color: var(--text-primary);
   border: 1px solid var(--border);
-  border-radius: 4px;
+  border-radius: var(--radius-button);
   transition: border-color 200ms ease, box-shadow 200ms ease, transform 120ms ease;
 }
 .btn-secondary:hover {

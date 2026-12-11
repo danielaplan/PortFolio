@@ -55,10 +55,10 @@ export default function Hero({ onCopyEmail }) {
           </p>
 
           <div className="mt-6 grid grid-cols-2 gap-3">
-            <a href="#projects" className="inline-flex items-center justify-center gap-2 rounded-md px-3 py-3 text-sm font-semibold" style={{ backgroundColor: 'var(--accent)', color: 'var(--button-text)' }}>
+            <a href="#projects" className="inline-flex items-center justify-center gap-2 rounded-button px-3 py-3 text-sm font-semibold" style={{ backgroundColor: 'var(--accent)', color: 'var(--button-text)' }}>
               View Projects <ArrowRight size={14} className="shrink-0" />
             </a>
-            <a href="#contact" className="inline-flex items-center justify-center rounded-md border px-4 py-3 text-sm font-semibold" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg-raised)', color: 'var(--text-primary)' }}>
+            <a href="#contact" className="inline-flex items-center justify-center rounded-button border px-4 py-3 text-sm font-semibold" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg-raised)', color: 'var(--text-primary)' }}>
               Contact Me
             </a>
           </div>
@@ -73,13 +73,13 @@ export default function Hero({ onCopyEmail }) {
         </div>
       </div>
 
-      <div className="relative z-10 mx-auto hidden w-full max-w-7xl items-center gap-10 md:grid lg:grid-cols-[min(46%,496px)_minmax(0,1fr)] lg:gap-12">
+      <div className="relative z-10 mx-auto hidden w-full max-w-6xl items-center gap-10 md:grid lg:grid-cols-[min(46%,496px)_minmax(0,1fr)] lg:gap-12 xl:grid-cols-[552px_minmax(0,1fr)] xl:gap-10">
         <div className="flex min-w-0 flex-col items-start lg:order-2">
           <p className="mb-5 text-[10px] font-semibold uppercase tracking-[0.28em]" style={{ color: 'var(--text-secondary)' }}>
             Hello, I&apos;m
           </p>
           <h1
-            className="w-full py-2 text-[clamp(3.25rem,7vw,6.75rem)] font-normal leading-none tracking-[-0.055em] sm:py-3"
+            className="w-full py-2 text-[clamp(3.25rem,7vw,6.75rem)] font-normal leading-none tracking-[-0.055em] sm:py-3 lg:text-[clamp(3.25rem,6.65vw,5.25rem)]"
             style={{ color: 'var(--text-primary)', fontFamily: "'Courier New', Courier, monospace" }}
           >
             Daniel Aplan
@@ -91,11 +91,11 @@ export default function Hero({ onCopyEmail }) {
             I build simple, functional, and user-friendly web applications with a focus on clean code, problem solving, and continuous learning.
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-3">
-            <a href="#projects" className="group inline-flex items-center gap-2 rounded-md px-5 py-3 text-sm font-medium transition-colors" style={{ backgroundColor: 'var(--accent)', color: 'var(--button-text)' }}>
+            <a href="#projects" className="group inline-flex items-center gap-2 rounded-button px-5 py-3 text-sm font-medium transition-colors" style={{ backgroundColor: 'var(--accent)', color: 'var(--button-text)' }}>
               <RandomLetterSwap label="View Projects" />
               <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
             </a>
-            <a href="#contact" className="inline-flex items-center rounded-md border px-5 py-3 text-sm font-medium transition-colors hover:bg-[var(--bg-raised)]" style={{ borderColor: 'var(--border)', color: 'var(--text-primary)' }}>
+            <a href="#contact" className="inline-flex items-center rounded-button border px-5 py-3 text-sm font-medium transition-colors hover:bg-[var(--bg-raised)]" style={{ borderColor: 'var(--border)', color: 'var(--text-primary)' }}>
               <RandomLetterSwap label="Contact Me" />
             </a>
           </div>
@@ -108,7 +108,7 @@ export default function Hero({ onCopyEmail }) {
           </nav>
         </div>
 
-        <div className="mx-auto w-full max-w-[520px] lg:order-1 lg:mx-0 xl:-ml-10 xl:w-[552px] xl:max-w-none">
+        <div className="mx-auto w-full max-w-[520px] lg:order-1 lg:mx-0 xl:max-w-none">
           <MonochromePortrait />
         </div>
       </div>

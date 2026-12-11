@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 
 /**
  * Vertical letter-roll with per-letter randomized offsets.
@@ -18,6 +18,7 @@ export function RandomLetterSwap({
   label = '',
   className = '',
   staggerDuration = 0.04,
+  hoverParent = false,
   // eslint-disable-next-line no-unused-vars
   transition,
   ...props
@@ -31,9 +32,9 @@ export function RandomLetterSwap({
    */
   const isAnimatingRef = useRef(false);
 
-  const handleEnter = () => {
+  const handleEnter = useCallback(() => {
     // If an animation is already actively playing, let it finish so it won't stutter
-    if (isAnimatingRef.current) return;
+    if (isAnimatingRef.current || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
     isAnimatingRef.current = true;
 
     const wrappers = [
@@ -73,13 +74,20 @@ export function RandomLetterSwap({
       animations.forEach((animation) => animation.cancel());
       isAnimatingRef.current = false;
     });
-  };
+  }, [staggerDuration]);
+
+  useEffect(() => {
+    if (!hoverParent) return;
+    const parent = containerRef.current?.parentElement;
+    parent?.addEventListener('mouseenter', handleEnter);
+    return () => parent?.removeEventListener('mouseenter', handleEnter);
+  }, [handleEnter, hoverParent]);
 
   return (
     <span
       ref={containerRef}
       className={`inline-flex items-center ${className}`}
-      onMouseEnter={handleEnter}
+      onMouseEnter={hoverParent ? undefined : handleEnter}
       {...props}
     >
       {/* Screen-reader text */}

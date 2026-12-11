@@ -219,7 +219,7 @@ export default function App() {
   };
 
   return (
-    <div className="relative min-h-screen w-full flex flex-col pb-24 font-sans overflow-x-clip">
+    <div className="relative min-h-screen w-full flex flex-col pb-24 font-sans overflow-x-clip sm:pb-0">
 
       <div
         aria-hidden="true"

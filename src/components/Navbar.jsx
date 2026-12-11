@@ -139,8 +139,8 @@ function ThemeButton({ theme, toggleTheme, mouseLeft, magnify = false }) {
           }}
           aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
           className={magnify
-            ? 'flex aspect-square w-10 origin-bottom items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-4'
-            : 'flex min-h-16 w-full flex-col items-center justify-center gap-1 rounded-[1.6rem] px-2 text-[11px] font-semibold focus-visible:outline-2 focus-visible:outline-offset-2'}
+            ? 'flex aspect-square w-10 origin-bottom items-center justify-center rounded-button focus-visible:outline-2 focus-visible:outline-offset-4'
+            : 'flex min-h-16 w-full flex-col items-center justify-center gap-1 rounded-button px-2 text-[11px] font-semibold focus-visible:outline-2 focus-visible:outline-offset-2'}
           style={{
             x: magnify ? x : 0,
             y: magnify ? y : 0,
@@ -208,7 +208,7 @@ function DockLink({ link, mouseLeft, isActive, onNavigate }) {
             animate(y, [0, -28, 0], { repeat: 1, duration: 0.55 });
             onNavigate(event, link.href, link.id);
           }}
-          className="relative flex aspect-square w-10 origin-bottom items-center justify-center rounded-full shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4"
+          className="relative flex aspect-square w-10 origin-bottom items-center justify-center rounded-button shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4"
           style={{
             x: xSpring,
             y,
@@ -221,7 +221,7 @@ function DockLink({ link, mouseLeft, isActive, onNavigate }) {
         >
           {isActive && (
             <motion.span
-              className="absolute inset-0 rounded-full"
+              className="absolute inset-0 rounded-button"
               style={{ backgroundColor: 'var(--accent)', boxShadow: 'var(--dock-active-shadow)' }}
               initial={{ opacity: 0, scale: 0.75 }}
               animate={{ opacity: 1, scale: 1 }}

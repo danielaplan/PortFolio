@@ -107,7 +107,7 @@ export default function ProjectModal({ project, githubData, onClose, onSelectTag
 
             {/* Navigation Tabs */}
             <div
-              className="hidden sm:flex items-center gap-1 p-1 shrink-0"
+              className="hidden sm:flex items-center gap-1 rounded-button p-1 shrink-0"
               style={{ backgroundColor: 'var(--bg-canvas)', border: '1px solid var(--border)' }}
             >
               {[
@@ -117,7 +117,7 @@ export default function ProjectModal({ project, githubData, onClose, onSelectTag
                 <button
                   key={key}
                   onClick={() => setActiveTab(key)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-semibold transition-all duration-200 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-button text-[11px] font-semibold transition-all duration-200 cursor-pointer"
                   style={
                     activeTab === key
                       ? { backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)', boxShadow: 'var(--card-shadow)' }
@@ -132,7 +132,7 @@ export default function ProjectModal({ project, githubData, onClose, onSelectTag
 
             <button
               onClick={onClose}
-              className="p-1.5 sm:p-2 rounded-lg cursor-pointer transition-all duration-200 -mr-1 -mt-1 shrink-0"
+              className="p-1.5 sm:p-2 rounded-button cursor-pointer transition-all duration-200 -mr-1 -mt-1 shrink-0"
               style={{ color: 'var(--text-secondary)' }}
               aria-label="Close dialog"
             >
@@ -223,7 +223,7 @@ export default function ProjectModal({ project, githubData, onClose, onSelectTag
                             <button
                               key={idx}
                               onClick={() => { if (onSelectTag) { onSelectTag(tag); onClose(); } }}
-                              className="inline-flex items-center gap-1 text-[11px] px-2.5 py-1 font-medium rounded-md cursor-pointer transition-all duration-200"
+                              className="inline-flex items-center gap-1 text-[11px] px-2.5 py-1 font-medium rounded-button cursor-pointer transition-all duration-200"
                               style={{
                                 backgroundColor: 'var(--bg-canvas)',
                                 border: '1px solid var(--border)',

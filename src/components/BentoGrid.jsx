@@ -215,7 +215,7 @@ function ProjectCard({ project, pinnedId, setPinnedId, onOpenDetails }) {
             event.stopPropagation();
             handleCardClick(event);
           }}
-          className="mt-auto pt-6 text-left text-xs font-semibold"
+          className="mt-auto rounded-button pt-6 text-left text-xs font-semibold"
           style={{ color: 'var(--text-primary)' }}
         >
           {isPinned ? 'Click to collapse ->' : 'Click to expand ->'}
@@ -268,7 +268,7 @@ function ProjectCard({ project, pinnedId, setPinnedId, onOpenDetails }) {
                 Live demo
               </a>
             )}
-            <button type="button" onClick={() => onOpenDetails?.(project)} className="ml-auto" style={{ color: 'var(--text-secondary)' }}>
+            <button type="button" onClick={() => onOpenDetails?.(project)} className="ml-auto rounded-button" style={{ color: 'var(--text-secondary)' }}>
               Full details
             </button>
           </motion.div>
