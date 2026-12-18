@@ -24,8 +24,8 @@ export default function Contact({ onCopyEmail, copiedEmail }) {
       className="scroll-mt-16 px-4 pb-12 pt-14 sm:px-8 sm:pb-14 sm:pt-20 lg:px-12 lg:pb-16 lg:pt-24"
     >
       <div className="mx-auto w-full max-w-6xl">
-        <div className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-12">
-          <div className="min-w-0 lg:relative lg:top-10">
+        <div className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-6">
+          <div className="min-w-0 mb-[50px] lg:relative lg:top-10">
             <h2 className="text-4xl font-semibold tracking-[-0.05em] sm:text-6xl lg:text-[4.25rem]/[1.05]" style={{ color: 'var(--text-primary)', fontFamily: 'var(--font-display)' }}>
               Let&apos;s Connect
             </h2>
@@ -46,7 +46,7 @@ export default function Contact({ onCopyEmail, copiedEmail }) {
                         target={href.startsWith('https:') ? '_blank' : undefined}
                         rel={href.startsWith('https:') ? 'noopener noreferrer' : undefined}
                         aria-label={label}
-                        className="relative flex size-12 shrink-0 snap-start items-center justify-center rounded-xl border border-black/10 bg-[#f5f3ef] odd:-rotate-6 even:rotate-6 hover:z-10 hover:rotate-0 hover:bg-white focus-visible:z-10 focus-visible:rotate-0 focus-visible:bg-white motion-safe:transition-transform motion-safe:hover:-translate-y-1.5 motion-safe:focus-visible:-translate-y-1.5 lg:size-[3.25rem]"
+                        className="social-icon-tile relative flex size-12 shrink-0 snap-start items-center justify-center rounded-xl odd:-rotate-6 even:rotate-6 hover:z-10 hover:rotate-0 focus-visible:z-10 focus-visible:rotate-0 motion-safe:hover:-translate-y-1.5 motion-safe:focus-visible:-translate-y-1.5 lg:size-[3.25rem]"
                       >
                         <img src={`/contact-icons/${icon}.svg`} alt="" width={26} height={26} className="size-6 object-contain lg:size-[26px]" />
                       </a>
@@ -76,8 +76,8 @@ export default function Contact({ onCopyEmail, copiedEmail }) {
           </div>
 
           <div className="relative isolate mx-auto w-full max-w-sm lg:max-w-none">
-            <div aria-hidden="true" className="contact-portrait-art pointer-events-none absolute inset-0">
-              <div className="contact-portrait-glow absolute inset-y-0 left-[43%] w-full -translate-x-1/2" />
+            <div aria-hidden="true" className="contact-portrait-art pointer-events-none absolute inset-0 z-[2]">
+              <div className="portrait-glow absolute inset-y-0 left-1/2 w-full -translate-x-1/2" />
               <img
                 src="/contact-artwork-left.webp"
                 alt=""
@@ -85,7 +85,7 @@ export default function Contact({ onCopyEmail, copiedEmail }) {
                 height={750}
                 loading="lazy"
                 decoding="async"
-                className="absolute top-[75px] left-0 h-auto w-[90px] max-[385px]:top-[65px] max-[385px]:-left-1 max-[385px]:w-[66px] sm:left-1 sm:w-24 lg:top-[70px] lg:-left-[43px] lg:w-[130px] xl:top-11 xl:-left-[124px] xl:w-[232px]"
+                className="absolute top-[75px] left-0 h-auto w-[90px] max-[385px]:top-[65px] max-[385px]:-left-1 max-[385px]:w-[66px] sm:left-1 sm:w-24 lg:top-[70px] lg:-left-[10px] lg:w-[130px] xl:top-11 xl:-left-[40px] xl:w-[232px]"
               />
               <img
                 src="/contact-artwork-right.webp"
@@ -94,7 +94,7 @@ export default function Contact({ onCopyEmail, copiedEmail }) {
                 height={683}
                 loading="lazy"
                 decoding="async"
-                className="absolute top-[25px] -right-1 h-auto w-11 max-[359px]:top-4 max-[359px]:w-9 sm:top-[30px] sm:right-[11px] sm:w-[50px] lg:top-[90px] lg:-right-8 lg:w-14 xl:top-[108px] xl:-right-6 xl:w-28"
+                className="absolute top-[25px] -right-1 h-auto w-11 max-[359px]:top-4 max-[359px]:w-9 sm:top-[30px] sm:right-[11px] sm:w-[50px] lg:top-[90px] lg:right-0 lg:w-14 xl:top-[108px] xl:right-0 xl:w-28"
               />
             </div>
             <img
@@ -104,7 +104,7 @@ export default function Contact({ onCopyEmail, copiedEmail }) {
               height={1199}
               loading="lazy"
               decoding="async"
-              className="portrait-bottom-fade relative mx-auto block h-auto w-full max-w-[17rem] lg:ml-6 lg:w-[calc(100%_-_1.5rem)] lg:max-w-[440px]"
+              className="portrait-bottom-fade relative z-10 mx-auto block h-auto w-full max-w-[16rem] lg:ml-6 lg:w-[calc(100%_-_1.5rem)] lg:max-w-[420px]"
             />
           </div>
         </div>

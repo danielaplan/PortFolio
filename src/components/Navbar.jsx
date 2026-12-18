@@ -1,7 +1,7 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import * as Tooltip from '@radix-ui/react-tooltip';
 import { animate, motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
-import { Code, EnvelopeSimple, House, Moon, Stack, Sun } from '@phosphor-icons/react';
+import { Folder, Home, Lightbulb, Mail, PuzzlePiece, WeatherMoon } from 'jiggicons-react';
 
 const SCALE = 2.25;
 const DISTANCE = 110;
@@ -15,10 +15,10 @@ export const getDockScale = (distance) => {
 };
 
 const NAV_LINKS = [
-  { name: 'Home', href: '#home', id: 'home', icon: House },
-  { name: 'Projects', href: '#projects', id: 'projects', icon: Code },
-  { name: 'Skills', href: '#skills', id: 'skills', icon: Stack },
-  { name: 'Contact', href: '#contact', id: 'contact', icon: EnvelopeSimple },
+  { name: 'Home', href: '#home', id: 'home', icon: Home },
+  { name: 'Projects', href: '#projects', id: 'projects', icon: Folder },
+  { name: 'Skills', href: '#skills', id: 'skills', icon: PuzzlePiece },
+  { name: 'Contact', href: '#contact', id: 'contact', icon: Mail },
 ];
 
 export default function Navbar({ theme, toggleTheme, activeSection, setActiveSection }) {
@@ -107,7 +107,29 @@ export default function Navbar({ theme, toggleTheme, activeSection, setActiveSec
   );
 }
 
+function useDockIcon(isActive = false) {
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const highlighted = hovered || focused;
+
+  return {
+    handlers: {
+      onPointerEnter: () => setHovered(true),
+      onPointerLeave: () => setHovered(false),
+      onPointerCancel: () => setHovered(false),
+      onFocus: (event) => setFocused(event.currentTarget.matches(':focus-visible')),
+      onBlur: () => setFocused(false),
+    },
+    iconProps: {
+      variant: isActive ? 'solid' : highlighted ? 'duotone' : 'outline',
+      // Play after Jiggicons replaces the SVG layers for the new variant.
+      animate: highlighted ? 'mount' : 'none',
+    },
+  };
+}
+
 function ThemeButton({ theme, toggleTheme, mouseLeft, magnify = false }) {
+  const { handlers, iconProps } = useDockIcon();
   const ref = useRef(null);
   const y = useMotionValue(0);
   const distance = useTransform(() => {
@@ -131,6 +153,7 @@ function ThemeButton({ theme, toggleTheme, mouseLeft, magnify = false }) {
     <Tooltip.Root>
       <Tooltip.Trigger asChild>
         <motion.button
+          {...handlers}
           ref={ref}
           type="button"
           onClick={(event) => {
@@ -139,8 +162,8 @@ function ThemeButton({ theme, toggleTheme, mouseLeft, magnify = false }) {
           }}
           aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
           className={magnify
-            ? 'flex aspect-square w-10 origin-bottom items-center justify-center rounded-button focus-visible:outline-2 focus-visible:outline-offset-4'
-            : 'flex min-h-16 w-full flex-col items-center justify-center gap-1 rounded-button px-2 text-[11px] font-semibold focus-visible:outline-2 focus-visible:outline-offset-2'}
+            ? 'flex aspect-square w-10 origin-bottom items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-4'
+            : 'flex min-h-16 w-full flex-col items-center justify-center gap-1 rounded-full px-2 text-[11px] font-semibold focus-visible:outline-2 focus-visible:outline-offset-2'}
           style={{
             x: magnify ? x : 0,
             y: magnify ? y : 0,
@@ -152,8 +175,8 @@ function ThemeButton({ theme, toggleTheme, mouseLeft, magnify = false }) {
           }}
         >
           {theme === 'dark'
-            ? <Sun size={magnify ? 22 : 20} weight="bold" aria-hidden="true" />
-            : <Moon size={magnify ? 22 : 20} weight="bold" aria-hidden="true" />}
+            ? <Lightbulb size={magnify ? 22 : 20} {...iconProps} />
+            : <WeatherMoon size={magnify ? 22 : 20} {...iconProps} />}
           {!magnify && <span>Theme</span>}
         </motion.button>
       </Tooltip.Trigger>
@@ -177,6 +200,7 @@ function ThemeButton({ theme, toggleTheme, mouseLeft, magnify = false }) {
 }
 
 function DockLink({ link, mouseLeft, isActive, onNavigate }) {
+  const { handlers, iconProps } = useDockIcon(isActive);
   const ref = useRef(null);
   const y = useMotionValue(0);
   const distance = useTransform(() => {
@@ -200,6 +224,7 @@ function DockLink({ link, mouseLeft, isActive, onNavigate }) {
     <Tooltip.Root>
       <Tooltip.Trigger asChild>
         <motion.a
+          {...handlers}
           ref={ref}
           href={link.href}
           aria-current={isActive ? 'page' : undefined}
@@ -208,7 +233,7 @@ function DockLink({ link, mouseLeft, isActive, onNavigate }) {
             animate(y, [0, -28, 0], { repeat: 1, duration: 0.55 });
             onNavigate(event, link.href, link.id);
           }}
-          className="relative flex aspect-square w-10 origin-bottom items-center justify-center rounded-button shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4"
+          className="relative flex aspect-square w-10 origin-bottom items-center justify-center rounded-full shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4"
           style={{
             x: xSpring,
             y,
@@ -221,14 +246,14 @@ function DockLink({ link, mouseLeft, isActive, onNavigate }) {
         >
           {isActive && (
             <motion.span
-              className="absolute inset-0 rounded-button"
+              className="absolute inset-0 rounded-full"
               style={{ backgroundColor: 'var(--accent)', boxShadow: 'var(--dock-active-shadow)' }}
               initial={{ opacity: 0, scale: 0.75 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={HIGHLIGHT_SPRING}
             />
           )}
-          <Icon className="relative z-10" size={22} weight={isActive ? 'fill' : 'bold'} aria-hidden="true" />
+          <Icon className="relative z-10" size={22} {...iconProps} />
         </motion.a>
       </Tooltip.Trigger>
       <Tooltip.Portal>

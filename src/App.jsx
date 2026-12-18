@@ -242,10 +242,7 @@ export default function App() {
       <main className="relative z-10 flex-grow">
 
         {/* Stage 1: About / Hero */}
-        <Hero
-          onCopyEmail={handleCopyEmail}
-          copiedEmail={copiedToast}
-        />
+        <Hero />
 
         {/* Stage 2: Projects & Engineering */}
         <Projects />

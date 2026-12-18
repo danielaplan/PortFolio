@@ -43,13 +43,20 @@ Unlike most peer-student portfolios (static screenshots inside a generic templat
 - Aborts hung requests after **8 seconds** via `AbortController`.
 - Derives a dev-status badge (`Active Dev` / `Maintained` / `Completed` / `Archived`) from each repo's `pushed_at` timestamp.
 
-No API token is required. The site degrades gracefully — visitors still see curated content if the API is unreachable.
+No API token is required to list public repositories. The site degrades gracefully — visitors still see curated content if the API is unreachable.
+
+The compact GitHub stats bar is served by `api/github-stats.js`, which Vercel runs server-side and caches for one hour. It uses GitHub GraphQL for the rolling one-year contribution count when `GITHUB_TOKEN` is configured in the Vercel project environment; otherwise it falls back to REST commit search. Add `GITHUB_TOKEN` under the Vercel project's **Settings → Environment Variables** to enable GraphQL/private contribution counts. Keep it server-side: do not use a `VITE_` prefix or commit the token. The browser also caches the response for one hour and shows static fallback values if the route is unavailable.
+
+To test the serverless route locally, run the project with `vercel dev`; Vite's `npm run dev` does not execute files under `api/`.
 
 ## Project structure
 
 ```
 portfolio/
 ├── index.html              # App shell + meta/SEO tags
+├── api/
+│   ├── github-stats.js     # Server-side GitHub stats endpoint
+│   └── github-stats.test.js
 ├── vite.config.mjs         # Vite + React + Tailwind plugins
 ├── src/
 │   ├── main.jsx            # React entry point
@@ -58,6 +65,7 @@ portfolio/
 │   ├── components/
 │   │   ├── Navbar.jsx      # Scroll-spy nav + theme toggle
 │   │   ├── Hero.jsx        # Landing / intro
+│   │   ├── GitHubStats.jsx # Compact live stats bar
 │   │   ├── Projects.jsx    # Curated + Live Repos tabs
 │   │   ├── ProjectModal.jsx# Detail modal + code inspector
 │   │   ├── CodeInspector.jsx
@@ -70,7 +78,9 @@ portfolio/
 │   │   └── codeSnippets.js # Snippets shown in the inspector
 │   └── services/
 │       ├── github.js       # GitHub REST client + caching
-│       └── github.test.js  # Vitest unit tests
+│       ├── github.test.js  # Vitest unit tests
+│       ├── githubStats.js  # Client API/cache for the stats bar
+│       └── githubStats.test.js
 ├── public/
 │   └── profile.webp        # Real profile photo (do not replace)
 ├── DESIGN.md               # Visual design system (source of truth)
